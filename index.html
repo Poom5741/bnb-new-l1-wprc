@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNB New L1 — สรุปเชิงลึกจาก Whitepaper Reading Club (26 พ.ย. 2026)</title>
+<style>
+  :root{
+    --bg:#0d0d0f; --surface:#15151a; --surface2:#1c1c22; --border:#2a2a32;
+    --ink:#eceae4; --muted:#9a988f; --gold:#f0b90b; --gold-dim:#c79a08;
+    --red:#e5484d; --green:#46a758; --blue:#5b9bd5;
+    --maxw:860px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Noto Sans Thai","Sarabun",Tahoma,sans-serif;
+    line-height:1.75; font-size:16.5px;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px 96px}
+  header{border-bottom:1px solid var(--border); padding:64px 0 40px; margin-bottom:8px}
+  .kicker{color:var(--gold); font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:600}
+  h1{font-size:34px; line-height:1.3; margin:14px 0 10px; font-weight:700}
+  .meta{color:var(--muted); font-size:14.5px}
+  .meta b{color:var(--ink); font-weight:600}
+  /* spec strip — data, not cards */
+  .specs{display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--border); border-radius:10px; margin:36px 0 12px; background:var(--surface); overflow:hidden}
+  .specs>div{flex:1 1 150px; padding:16px 20px; border-right:1px solid var(--border)}
+  .specs>div:last-child{border-right:none}
+  .specs .v{font-size:24px; font-weight:700; color:var(--gold); font-variant-numeric:tabular-nums}
+  .specs .k{font-size:12.5px; color:var(--muted); margin-top:2px}
+  h2{font-size:23px; margin:64px 0 18px; padding-top:24px; border-top:1px solid var(--border); font-weight:700}
+  h2 .num{color:var(--gold); font-variant-numeric:tabular-nums; margin-right:10px; font-size:15px; letter-spacing:.06em}
+  h3{font-size:17.5px; margin:30px 0 10px; color:var(--gold)}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0 12px 22px}
+  li{margin:7px 0}
+  li::marker{color:var(--gold-dim)}
+  strong{color:var(--gold)}
+  em{color:var(--ink); font-style:normal; border-bottom:1px dotted var(--gold-dim)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:var(--surface2); border:1px solid var(--border); border-radius:5px; padding:1px 7px; color:#e8d48a}
+  /* prose callout — single left rule, restrained */
+  .note{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin:22px 0; font-size:15.5px}
+  .note .tag{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px}
+  .note.crit .tag{color:var(--red)} .note.good .tag{color:var(--green)} .note.info .tag{color:var(--blue)}
+  /* comparison table */
+  table{width:100%; border-collapse:collapse; margin:20px 0; font-size:15px}
+  th{text-align:left; color:var(--muted); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; padding:10px 14px; border-bottom:2px solid var(--gold-dim)}
+  td{padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.yes{color:var(--green); font-weight:600; white-space:nowrap}
+  td.no{color:var(--red); font-weight:600; white-space:nowrap}
+  td.mid{color:var(--gold); font-weight:600; white-space:nowrap}
+  /* timeline */
+  .tl{border-left:2px solid var(--gold-dim); margin:24px 0 8px 8px; padding-left:26px}
+  .tl>div{position:relative; padding-bottom:26px}
+  .tl>div::before{content:""; position:absolute; left:-32.5px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--gold)}
+  .tl .when{color:var(--gold); font-weight:700; font-size:14.5px; font-variant-numeric:tabular-nums}
+  .tl .what{color:var(--muted); font-size:15px}
+  /* q&a accordion */
+  details{border:1px solid var(--border); border-radius:10px; background:var(--surface); margin:14px 0}
+  summary{cursor:pointer; padding:16px 20px; font-weight:600; list-style:none; display:flex; gap:12px; align-items:baseline}
+  summary::before{content:"Q"; color:var(--gold); font-weight:800; flex:0 0 auto}
+  summary::-webkit-details-marker{display:none}
+  details[open] summary{border-bottom:1px solid var(--border); color:var(--gold)}
+  details .a{padding:16px 20px 18px 52px; color:var(--ink); font-size:15.5px}
+  .a .q-ans{color:var(--muted); font-size:13px; letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:6px}
+  /* toc */
+  .toc{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:30px 0 0; font-size:15px}
+  .toc .t{color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px}
+  .toc a{color:var(--ink); text-decoration:none; display:block; padding:4px 0}
+  .toc a:hover{color:var(--gold)}
+  .toc .n{color:var(--gold-dim); font-variant-numeric:tabular-nums; display:inline-block; width:26px}
+  footer{margin-top:72px; border-top:1px solid var(--border); padding-top:24px; color:var(--muted); font-size:13.5px}
+  a{color:var(--gold)}
+  a:hover{color:#ffd34d}
+  @media(max-width:640px){
+    h1{font-size:26px} body{font-size:15.5px}
+    .specs>div{flex:1 1 45%; border-bottom:1px solid var(--border)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Whitepaper Reading Club · BNB Bangkok Hackathon</div>
+  <h1>BNB New Layer 1: สถาปัตยกรรม, Privacy และ Performance — อธิบายละเอียด</h1>
+  <div class="meta">
+    26 พ.ย. 2026 · Park Hyatt Bangkok · บรรยายโดย <b>Yang</b> (Solution Architect, BNB Chain) · เขียนสรุปจาก session transcript + handout <em>"BNB New L1: Privacy Summary"</em> (Litepaper, Nov 2026)
+  </div>
+
+  <div class="specs">
+    <div><div class="v">100k</div><div class="k">TPS (เป้าหมาย)</div></div>
+    <div><div class="v">200ms</div><div class="k">Block time</div></div>
+    <div><div class="v">20ms</div><div class="k">Sub-block / pre-confirmation</div></div>
+    <div><div class="v">BNB</div><div class="k">Token เดียวของทั้งระบบ</div></div>
+    <div><div class="v">EVM</div><div class="k">Compatible เต็มรูปแบบ</div></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="t">สารบัญ</div>
+  <a href="#s1"><span class="n">01</span> New L1 คืออะไร — วางตัวไหนในระบบนิเวศ BNB</a>
+  <a href="#s2"><span class="n">02</span> Transaction lifecycle: Async execution (D=8)</a>
+  <a href="#s3"><span class="n">03</span> Multi-lane: แยกซอย traffic บน blockchain</a>
+  <a href="#s4"><span class="n">04</span> Execution + Storage: Optimistic parallel & Flat KV</a>
+  <a href="#s5"><span class="n">05</span> Native Account Abstraction (tx type 0x76)</a>
+  <a href="#s6"><span class="n">06</span> Native Privacy: Shielded pool แบบ Zcash-style</a>
+  <a href="#s7"><span class="n">07</span> AtomicCall: ใช้เงินลับเรียก contract สาธารณะ</a>
+  <a href="#s8"><span class="n">08</span> TEE Gateway: แทน Builder เพื่อฆ่า front-running</a>
+  <a href="#s9"><span class="n">09</span> คำถามวิพากษ์ 5 ข้อจาก handout</a>
+  <a href="#s10"><span class="n">10</span> Roadmap และมุมมองต่อ builder ไทย</a>
+</nav>
+
+<h2 id="s1"><span class="num">01</span>New L1 คืออะไร</h2>
+<p><strong>New L1</strong> คือ blockchain ใหม่ที่ทีม BNB Chain ออกแบบจากศูนย์ วิ่ง<strong>คู่ขนานกับ BSC</strong> — ไม่ใช่การอัปเกรดหรือรีเพลส BSC Yang ย้ำในห้องว่า BSC จะยังเป็น general-purpose EVM chain เหมือนเดิม ส่วน New L1 จะรับงานเฉพาะทางที่ BSC ทำได้ไม่ดีพอ ได้แก่ <em>high-frequency trading, real-time payment</em> และ use case ที่ต้องการ latency ต่ำมาก</p>
+<p>ตำแหน่งที่ตั้งทางการแข่งขันคือกลุ่ม <em>tier-zero</em>: Solana, Hyperliquid, Sui — chain ที่ปรับจูนเพื่อ speed ก่อนอย่างอื่น เหตุผลที่ต้องสร้าง chain ใหม่ทั้งที แทนที่จะอัปเกรด BSC ก็เพราะ "เราได้ควบคุมทุกอย่างตั้งแต่ต้น ไม่มี legacy ต้องแบก" — ตั้งค่า multi-lane, เปลี่ยน storage engine, เปลี่ยนวิธี ordering ได้โดยไม่ต้อง migration ระดับ network</p>
+<div class="note info"><span class="tag">ข้อควรรู้</span>ในห้องมีคนเรียกว่า "chain ของ Binance" ทีงาน Yang แก้ทันทีว่า <strong>BNB Chain เป็น entity แยกจาก Binance exchange</strong> — สำคัญเพราะ session นี้ถูกอัดเสียง (คำตอบเรื่อง integration กับ exchange จึงกำกวมเชิง compliance)</div>
+
+<h2 id="s2"><span class="num">02</span>Transaction lifecycle: Async execution</h2>
+<p>สิ่งที่เปลี่ยนจริงจังที่สุดคือการ<strong>แยก ordering ออกจาก execution</strong> ใน chain ทั่วไป การเรียงลำดับ tx และการรัน (เช็ค balance, อัปเดต state) กระทำต่อเนื่องใน block เดียว — ทำให้ block ต้องรอ execution เสร็จทุกครั้ง ที่ New L1:</p>
+<ul>
+  <li><strong>Ordering</strong> เดินหน้าต่อเนื่อง ไม่รอ execution สะสม tx เรียงคิวเร็ว ๆ</li>
+  <li><strong>Execution</strong> ตามหลังใน pipeline แยกต่างหาก รันงานที่จัดคิวไปแล้ว</li>
+  <li>ค่า <code>D = 8</code> คือ delay limit — gap สูงสุด 8 blocks ระหว่าง ordering กับ execution เผื่อให้ execution ตามทัน ถ้า lag เกิน 8 block chain จะ<strong>หยุด ordering รอ execution</strong> ก่อนแล้วค่อยเดินต่อ</li>
+</ul>
+<p>ผลข้างเคียงที่เจ้าของงานยอมรับตรง ๆ: <strong>ค่า gas ที่ประกาศไว้ต้องจ่ายไม่ว่า tx จะ fail หรือไม่</strong> เพราะ ordering layer ต้องจอง capacity ไว้ให้ tx ของคุณแล้วตั้งแต่ตอนจัดคิว ค่าประมาณ gas limit จึงกลายเป็นความรับผิดชอบของ builder — estimate ต่ำไป tx ติดค้าง, estimate สูงไปเงินหาย ทางทีมบอกว่า gas price บน chain นี้ถูกมาก จึงไม่เป็นภาระมาก และจะมี guideline ให้ estimate ที่ดี</p>
+
+<h2 id="s3"><span class="num">03</span>Multi-lane: แยกซอย traffic</h2>
+<p>ยืมแนวคิดจาก payment lane ที่ BSC ทดลองบน testnet มาทำให้ยืดหยุ่นกว่าเดิมมาก เพราะสร้างใหม่ได้ทั้งระบบ แนวคิดคือแบ่ง blockspace ออกเป็น<strong>เลน</strong> เช่น:</p>
+<table>
+  <tr><th>Lane</th><th>ใช้ทำอะไร</th><th>ทำไมต้องแยก</th></tr>
+  <tr><td><code>general</code></td><td>tx ทั่วไปทุกชนิด</td><td>รับ traffic ล้นเมื่อ lane เฉพาะว่าง</td></tr>
+  <tr><td><code>payment</code></td><td>โอน/จ่ายเงิน</td><td>payment ต้องไม่ค้าง แม้ market panic</td></tr>
+  <tr><td><code>perp / oracle</code></td><td>อัปเดตราคาถี่ ๆ</td><td>oracle operator ยิงบ่อยแต่ tx เล็ก — ตั้ง gas limit/price เฉพาะให้ถูก</td></tr>
+  <tr><td><code>liquidation</code></td><td>เรียกหลักประกัน</td><td>ช่วงเสี่ยงต้องผ่านแน่นอน ไม่ติด congestion</td></tr>
+</table>
+<p>แต่ละ lane จะ<strong>จอง capacity ขั้นต่ำ</strong>ไว้ — เวลา gas spike หรือ traffic ล้นบน general lane payment กับ liquidation ยังวิ่งได้ปกติ เพราะไม่แชร์ซอยกัน การ config ว่า lane ไหนได้เท่าไรต้องผ่านการคุยกับ validator operator และ<em> voting proposal</em> ก่อนจะ lock ค่าลง chain ผู้ถือ BNB มีสิทธิ์ในการ vote นี้ด้วย</p>
+
+<h2 id="s4"><span class="num">04</span>Execution + Storage</h2>
+<h3>Optimistic parallel execution</h3>
+<p>รัน tx ขนานกันไปก่อนโดย<em>สมมติว่าไม่ conflict</em> — engine จะเช็คว่า lane ไหนแตะ state ไหน ในเบื้องต้นทีมจะ scope แต่ละ lane ให้แตะ state คนละส่วนเลย ทำให้ parallel ได้เต็มที่ ถ้าเจอ conflict (สอง tx แตะ object เดียวกัน) tx ที่ชนจะถูก retry หลัง reorder จุดสำคัญคือ lane ที่จองไว้ (payment, perp, liquidation) จะได้<strong>priority</strong> รันก่อน ส่วน capacity ที่เหลือปล่อยให้ general lane ใช้ต่อ — อันนี้แหละที่ทำให้ throughput พุ่ง</p>
+<h3>Flat KV storage + LT Hash</h3>
+<p>ยกเลิก Merkle Patricia Tree (MPT) ซึ่งเป็นต้นทุนหลักของ EVM มานาน แล้วเปลี่ยนเป็น <em>flat key-value storage</em> — เข้าถึง state ตรง ๆ ไม่ต้องไต่ tree ทุกครั้ง ส่วน commitment ของ state (state root และประวัติ signature) ใช้ <em>LT Hash</em> ซึ่งถูกกว่าและอัปเดตเร็วกว่า ทำให้ทั้งการอ่านและการพิสูจน์ state ถูกลงอย่างมาก คำถามเรื่อง post-quantum ผุดขึ้นในห้อง (อ้าง EIP-7932) ทีมตอบว่ากำลังพิจารณา design นี้อยู่ — อาจเปลี่ยนในอนาคต</p>
+
+<h2 id="s5"><span class="num">05</span>Native Account Abstraction (tx type 0x76)</h2>
+<p>New L1 ฝัง AA ลงใน protocol เป็น <strong>transaction type ใหม่ <code>0x76</code></strong> ไม่ใช่ ERC-4337 ที่วิ่งบน memory pool แยก ในห้อง Yang บอกตรง ๆ ว่าออกแบบมาเพื่อ <em>AI agent และ automation</em> เป็นหลัก:</p>
+<ul>
+  <li><strong>Scoped key</strong> — สร้าง sub-key ให้ agent โดยกำหนด <em>scope (ทำอะไรได้), limit (จำกัดวงเงิน), expiry (หมดอายุ)</em> ได้ในตัว key เลย เปรียบเหมือน "seed phrase ย่อย ที่จำกัดอำนาจ" — agent โดน hack ก็เสียแค่ขอบเขตที่จำกัดไว้</li>
+  <li><strong>Batch call</strong> — รวมได้ถึง 64 calls เรียงลำดับใน atomic tx เดียว</li>
+  <li><strong>Paymaster</strong> — คนอื่นจ่ายค่า gas แทนได้: paymaster เป็น EOA ที่ register นอก chain ให้ quote ราคาเป็น token ที่ตัวเองรับ (USDT, USDC, token ของ protocol เอง) ผู้ใช้เลือก paymaster ได้ และ<strong>ห้าม self-sponsor</strong> (จ่าย gas ให้ตัวเองผ่าน paymaster ตัวเอง)</li>
+  <li><strong>Passkey</strong> — ระยะทดลอง: เซ็น tx ด้วย private key + passkey บนอุปกรณ์พร้อมกัน (iPhone, 1Password) เพื่อเพิ่มความปลอดภัย — ย้ำว่าทุกอย่างสไลด์นี้<em>อาจเปลี่ยน</em></li>
+</ul>
+<p>คำถามจากห้อง: wallet เดิมใช้ได้เลยไหม — คำตอบคือ<strong>ต้องปรับตัว</strong> เพราะ tx type ใหม่เพิ่ม field ที่ wallet ต้องเข้าใจ แต่ network สาธารณะ (testnet 2 ตอนนั้น) เปิดให้ทดสอบ deploy ได้แล้ว</p>
+
+<h2 id="s6"><span class="num">06</span>Native Privacy: Shielded pool</h2>
+<p>หัวใจของ session — จุดขายที่<em>"ไม่เคยมีใครทำบน EVM chain ใหญ่มาก่อน"</em> คือ privacy world ที่สร้างมาใน protocol ตั้งแต่ day one:</p>
+<ul>
+  <li><strong>Note แบบ UTXO (Zcash-style)</strong> — โอน 10 BNB เข้า pool จะถูก split เป็น note ให้ผู้รับ (เช่น 6) + change ให้ผู้ส่ง (เช่น 4) note คือ<em>สิทธิเรียกร้อง</em>เงินใน pool ไม่ใช่ token แยก</li>
+  <li><strong>Commitment + Nullifier</strong> — บน chain จะเห็นแค่ commitment (hash ของ note ที่ไม่บอกเนื้อหา) และเมื่อใช้แล้วจะปล่อย nullifier เพื่อกัน double-spend รูปแบบเดียวกับ Zcash</li>
+  <li><strong>zk proof ต่อการ spend</strong> — ผู้ใช้พิสูจน์ด้วย zero-knowledge ว่า: มีสิทธิ์ spend note นี้, note อยู่ใน tree จริง, nullifier ถูกต้อง, ยอดรวมบวกลบถูก ทั้งหมด<em>โดยไม่เปิดเผยอะไร</em></li>
+  <li><strong>View key</strong> — เกิดมาคู่กับ private key ใช้สำหรับ<em>อ่าน</em> note ของตัวเอง (เห็น balance) ไม่มีสิทธิ์ spend นี่คือกลไก compliance: เมื่อหน่วยงานเรียกเช็ค ผู้ใช้<strong>ต้องยอมให้ view key</strong> — Yang เปรียบกับ mixer ว่าต่างกันตรงนี้: mixer ปกปิดทุกคน, ที่นี่ปกปิดเฉพาะสาธารณะแต่โปร่งใสต่อผู้มีอำนาจตามกฎหมาย</li>
+  <li><strong>OpenNote</strong> — note ชนิดพิเศษที่<em>เห็นจำนวน</em> (amount + asset) แต่<em>ไม่รู้เจ้าของ</em> เกิดจากการโต้ตอบกับฝั่งสาธารณะ ใครก็อ่านได้ แต่ใช้ได้เฉพาะเจ้าของที่มี proof</li>
+  <li><strong>Registration</strong> — ต้อง register view key ผูกกับ address สาธารณะก่อนใช้ pool จึงจะอ่าน note ที่ตัวเองได้รับได้ (wallet ต้อง integrate เพื่อ UX ที่ดี — ทีมกำลังคุยกับ MetaMask, Trust Wallet ฯลฯ)</li>
+</ul>
+<h3>อะไรมองเห็น อะไรถูกซ่อน</h3>
+<table>
+  <tr><th>สถานะ</th><th>ข้อมูล</th></tr>
+  <tr><td class="yes">ซ่อน</td><td>เนื้อหาใน note — เจ้าของ, จำนวน, ปลายทาง, ประวัติการโอน<em>ภายใน pool</em></td></tr>
+  <tr><td class="no">เห็น</td><td>Deposit, withdrawal, ค่า fee, input ของ public call, จำนวน+ชนิด asset ของทุก OpenNote</td></tr>
+  <tr><td class="mid">เชื่อมโยงได้</td><td>Timing + network metadata — ถ้า deposit เงินจำนวนแปลกแล้วไป withdraw จำนวนคล้ายกัน ลิงก์ได้</td></tr>
+</table>
+<h3>ความเร็ว</h3>
+<p>ธุรกรรมใน privacy world <strong>ช้ากว่าฝั่ง public</strong> แน่นอน เพราะต้องผ่าน proof generation, aggregation, execution, insertion, finality ทีมบอกว่าเป้าประมาณ<em>ภายใน ~1 วินาที</em>สำหรับ confirmation ที่ wallet เห็น แต่<strong>ยังไม่มีตัวเลข fix</strong> และสำคัญกว่านั้น: <em>note ที่เพิ่งรับมาใช้ทันทีไม่ได้</em> — note จะถูกเพิ่มเข้า tree เป็นรอบ batch และการ spend ต้องอ้าง tree state ล่าสุดที่ finalized แล้ว Litepaper <strong>ไม่สัญญาเวลา fixed</strong> ในจุดนี้เลย</p>
+<div class="note crit"><span class="tag">ข้อจำกัดที่ทีมยอมรับ</span>คำถามเรื่อง<em> selective disclosure</em> (เปิดเผยเฉพาะบางธุรกรรมให้ regulator/exchange โดยไม่เปิดทั้งหมด) ยัง<em>อยู่ระหว่างออกแบบ</em> — view key ปัจจุบันพิสูจน์ "note นี้ใช้แล้วหรือยัง" หรือ "เงินมาจากไหน" ให้คนอื่นไม่ได้ นี่เป็นตัวแปรใหญ่ว่า exchange จะรับเงินที่ผ่าน pool ไหม</div>
+
+<h2 id="s7"><span class="num">07</span>AtomicCall: ใช้เงินลับกับ app สาธารณะ</h2>
+<p>กลไกที่ Litepaper เรียกว่า<em>ทำได้ครั้งแรก</em>: ใช้เงินใน pool จ่ายเพื่อเรียก public EVM operation ที่<strong>อนุมัติแล้ว</strong> (เช่น swap บน DEX) แล้วรับผลกลับมาเป็น OpenNote <em>ใน transaction เดียวจบ</em>:</p>
+<ol>
+  <li>ส่ง AtomicCall request — ซ่อนว่าใครส่ง แต่กำหนด operation ชัดเจน</li>
+  <li><strong>เช็ค 1:</strong> spend ถูก accept ไหม — ถ้าถูกปฏิเสธก่อน accept, private notes ยังไม่ถูก consume เลย</li>
+  <li>public EVM call รัน (ทุกคนเห็นว่า contract ไหน จำนวนเท่าไร — แต่ไม่รู้ว่าใคร)</li>
+  <li><strong>เช็ค 2:</strong> call สำเร็จไหม —
+    <ul>
+      <li>สำเร็จ → ได้ <strong>Result OpenNote</strong> (ถือ asset ที่ swap มาได้)</li>
+      <li>ล้มเหลว → ได้ <strong>Refund OpenNote</strong> (เงินคืน, fee ถูกเก็บ)</li>
+    </ul>
+  </li>
+</ol>
+<p>ข้อจำกัดตาม handout: ออกแบบสำหรับ<em>operation ครั้งเดียวจบ</em> เท่านั้น — ไม่ใช่ position ต่อเนื่องอย่าง lending (เปิด position แล้วต้องคอยดู collateral ข้ามสอง world ไม่ได้ใน tx เดียว)</p>
+
+<h2 id="s8"><span class="num">08</span>TEE Gateway: ฆ่า front-running</h2>
+<p>ในระบบเดิม <em>builder</em> คือผู้จัดเรียง tx ใน block — จุดกำเนิด MEV และ front-running New L1 <strong>เอา builder ออกแล้วแทนด้วย Gateway ที่รันใน TEE</strong> (Trusted Execution Environment — ชิปที่ซ่อน memory จากแม้แต่เจ้าของเครื่อง):</p>
+<ul>
+  <li>tx ถูกซ่อนใน TEE จนกว่าจะจัดลำดับเสร็จ → ไม่มีใครอ่านเนื้อหาไปวิ่งหน้า (front-run) ก่อนได้</li>
+  <li><strong>Attestation</strong> — ทุกคนตรวจได้ว่า TEE นั้นรัน code อะไรอยู่จริง ๆ ทีมคาดว่าถ้ามีหลายบริษัทแข่งรัน gateway ทุกเจ้าจะกลับไปใช้ code เดียวกัน (ตัวที่ optimal สุด) เพราะ reward สูงสุดมาจาก code ที่ดีที่สุด</li>
+  <li><strong>Validator ยัง propose block + รัน consensus ตามปกติ</strong> — TEE แตะเฉพาะการจัดลำดับ ไม่แตะ consensus ถ้าเอา TEE ไปทั้ง chain จะกลายเป็นจุดศูนย์รวม (security risk) จึงเลือกใช้เฉพาะจุด ordering</li>
+  <li>Validator ยัง permissionless — สมัครผ่าน PR + due diligence เบื้องหลัง ทีมบอก BSC ปัจจุบันกระจุกตัวที่ 2 operator ใหญ่ ส่วน New L1 ยังไม่ประกาศจำนวน</li>
+  <li><strong>Back-running ยังอยู่</strong> — Yang ยอมรับตรง ๆ ว่าอันนี้กำจัดไม่หมด สิ่งที่ตัดได้คือ front-running เท่านั้น</li>
+  <li>คำถามเรื่อง revenue ของ validator ที่หายไป (MEV หาย): คำตอบคือ staking reward บน chain นี้ดีอยู่แล้วจาก base reward + ค่า ordering ผ่าน TEE</li>
+</ul>
+<div class="note crit"><span class="tag">Handout เตือน</span>TEE gateway เป็น<strong>ข้อเสนอ (proposal) เท่านั้น ยังไม่ใช่สิ่งที่รับประกัน</strong> และมันพึ่งพา trusted hardware + attestation ที่ถูกต้อง — user เลือกทาง less-private ได้ แต่ทาง fallback ไม่มีการปกป้องเท่ากัน</div>
+
+<h2 id="s9"><span class="num">09</span>คำถามวิพากษ์ 5 ข้อ</h2>
+<p>Handout ที่แจกจบ session เขียนโดยทีมเดียวกัน (0xO02yang & 0xSky_Official) แต่<em>วิพากษ์งานตัวเอง</em> — นี่คือจุดที่ไม่ได้พูดตรง ๆ ในห้อง และเป็นสิ่งที่ builder ต้องอ่านก่อนตัดสินใจ:</p>
+<details open><summary>Litepaper กับ devnet ไม่ตรงกัน</summary><div class="a"><span class="q-ans">ปัญหา</span>Litepaper เขียนว่าใช้ STARK proof เดียว + รองรับ BEP-20 + refund OpenNote แต่ devnet ปัจจุบันใช้ <strong>PLONK 2 ตัว + BNB-only + retryable escrow</strong> จนกว่าสองฝั่งจะ match กัน — builder จะเชื่อ promise ไหนได้? <strong>บทเรียน: อย่า lock โปรดักต์กับ design ที่ยังขยับ</strong></div></details>
+<details><summary>Pool ที่มี "ขอบสาธารณะ" แค่ไหนจึงเรียกว่า private จริง</summary><div class="a"><span class="q-ans">ปัญหา</span>Deposit/withdraw/public call/OpenNote เห็นหมด + brief บอกว่ามี<strong>registry ผูก EOA กับ privacy address</strong> ทุกคู่ — ถ้า deposit จำนวนผิดปกติแล้ว withdraw จำนวนใกล้กัน link ได้เลย กลไกอะไรที่จะทำให้ link นั้นขาดจริง?</div></details>
+<details><summary>ใครถืออำนาจหยุด/แก้ไข pool</summary><div class="a"><span class="q-ans">ปัญหา</span>Governance และ emergency control มีผลต่อ upgrade และการถอน และ<strong>withdrawal ไม่การันตีในทุก failure case</strong> ใครถือ key เหล่านี้ และอะไรกันไม่ให้ "แช่เย็น" เงินส่วนตัวของคุณใน pool ได้?</div></details>
+<details><summary>Exchange จะรับเงินที่ผ่าน pool ไหม</summary><div class="a"><span class="q-ans">ปัญหา</span>Viewing access <strong>พิสูจน์ spent-status หรือที่มาของเงินไม่ได้</strong> — เครื่องมือสำหรับ exchange/auditor/regulator ยังไม่ถูกออกแบบ ถ้าปลายทางรับไม่ได้ privacy ก็มีค่าจำกัด</div></details>
+<details><summary>Privacy เข้ากับ real-time payment จริงไหม</summary><div class="a"><span class="q-ans">ปัญหา</span>Litepaper pitch New L1 เรื่อง real-time payment แต่ note ที่รับมา<strong>ใช้เมื่อไรไม่มีเวลา fix</strong> (batch + finality) — shielded settlement อาจเหมาะกับการถือยาว/treasury มากกว่าการรับจ่ายรายวินาที</div></details>
+
+<h2 id="s10"><span class="num">10</span>Roadmap และมุมมองต่อ builder ไทย</h2>
+<div class="tl">
+  <div><div class="when">ตอนนี้ (26 พ.ย. 2026)</div><div class="what">Devnet 2 — network สาธารณะ เข้าถึงผ่าน technical documentation ได้แล้ว ทดสอบ deploy ได้</div></div>
+  <div><div class="when">กลาง ธ.ค. 2026</div><div class="what">Devnet 3 — reset + upgrade ใหญ่</div></div>
+  <div><div class="when">ปลาย ธ.ค. 2026</div><div class="what">Devnet 4 — ใกล้ finalization</div></div>
+  <div><div class="when">Q1 2027 (ม.ค.–ก.พ.)</div><div class="what">Public testnet — จุดที่ทีมชวน builder เริ่มจริงจัง</div></div>
+  <div><div class="when">Q4 2027 – Q1 2028</div><div class="what">Mainnet (กรอบบนสุด)</div></div>
+</div>
+<p>Bridge เป็นทางการใช้กลไก <em>lock-and-release</em> เชื่อมแค่กับ BSC (ซึ่งเป็นจุกระจาย BNB ไป opBNB/Greenfield อยู่แล้ว) — BNB เดินทางข้าม chain ผ่าน BSC เสมอ และเป็น<strong>token เดียวที่มี</strong> ไม่มี token ใหม่ของ New L1</p>
+<h3>มุมของผู้เขียนสรุป</h3>
+<ul>
+  <li><strong>โอกาสตรงงาน:</strong> tx type <code>0x76</code> + scoped key + paymaster ถูกออกแบบมาเพื่อ <em>agent และ wallet infrastructure</em> โดยเฉพาะ — ถ้าทำงานเรื่อง wallet/stablecoin infrastructure (อย่างเช่นทีมที่ทำงานกับ Thai baht) testnet Q1 คือโอกาสจับตลาดก่อนใคร ฟีเจอร์นี้ freeze ไว้แล้วในระดับที่ทดสอบได้จริง</li>
+  <li><strong>สิ่งที่ต้องระวัง:</strong> privacy world ยังขยับ (STARK→PLONK, BEP-20→BNB-only) และคำถาม compliance ใหญ่ 5 ข้อยังไม่มีคำตอบ — อย่าวางโปรดักต์ธุรกิจบน privacy feature ก่อน design freeze + ก่อนรู้ว่า exchange จะรับหรือไม่</li>
+  <li><strong>เชิงเทรด:</strong> การมาของ multi-lane + ตัด front-running คือการเปลี่ยนกติกา MEV ของ ecosystem ใหญ่ที่สุดแห่งหนึ่ง — คุ้มติดตามว่า lane config จะออกมาเอนเอียงใคร</li>
+</ul>
+
+<footer>
+  เรียบเรียงจาก: (1) session transcript "BNB Chain Layer 1 Architecture, Privacy, and Performance" — Whitepaper Reading Club, 26 พ.ย. 2026, Park Hyatt Bangkok · (2) handout "BNB New L1: Privacy Summary" (0xO02yang & 0xSky_Official, Nov 2026) อ้างอิง BNB Chain Next Generation L1 Litepaper (Nov 2026)<br>
+  หมายเหตุ: ตัวเลข design (100k TPS, 200ms, ~1s privacy confirm) เป็นเป้าหมายจากผู้บรรยาย ไม่ใช่ค่า benchmark จริง — ทุกฟีเจอร์อยู่ระหว่าง devnet อาจเปลี่ยนได้
+</footer>
+
+</div>
+</body>
+</html>
